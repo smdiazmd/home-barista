@@ -1,0 +1,5 @@
+const C='homebarista-7',F=["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./seasonal/classic.png", "./seasonal/holiday.png", "./seasonal/winter.png", "./seasonal/valentine.png", "./seasonal/spring.png", "./seasonal/mia.png", "./seasonal/summer.png", "./seasonal/july4.png", "./seasonal/fall.png", "./seasonal/jake.png", "./seasonal/halloween.png", "./seasonal/thanksgiving.png"];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('homebarista-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+// Network first so updates arrive; cache is the offline fallback
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok){const x=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,x)))}return r}).catch(()=>caches.match(e.request).then(r=>r||Response.error())))});
