@@ -155,7 +155,7 @@ function draw(){applyTheme();save();let al=alerts();document.querySelector('#nav
 function edit(i){let c=cart[i];if(!c.m)c.m=sized(D[c.j],c.size);return c.m}
 document.addEventListener('toggle',e=>{let k=e.target.dataset&&e.target.dataset.open;if(k)e.target.open?open.add(k):open.delete(k)},true);
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let a=b.dataset;if(a.theme)chooseTheme(a.theme);if(a.tab){tab=a.tab;query='';scrollTo(0,0)}if(a.filter)filter=a.filter;if(a.fav!==undefined){let j=+a.fav;fav=fav.includes(j)?fav.filter(x=>x!==j):[...fav,j]}
- if(a.add!==undefined){cart.unshift({j:+a.add,size:16,m:null});open.clear();tab='Cart';scrollTo(0,0)}if(a.remove!==undefined){cart.splice(+a.remove,1);open.clear()}if(a.reset!==undefined)cart[+a.reset].m=null;if(a.unphoto!==undefined)delete photos[D[+a.unphoto].n];
+ if(a.add!==undefined){cart.unshift({j:+a.add,size:16,m:null});open.clear();scrollTo(0,0)}if(a.remove!==undefined){cart.splice(+a.remove,1);open.clear()}if(a.reset!==undefined)cart[+a.reset].m=null;if(a.unphoto!==undefined)delete photos[D[+a.unphoto].n];
  if(a.step){let [i,key,dir]=a.step.split('|'),m=edit(+i);if(key.startsWith('fl:')){let k=key.slice(3);m.fl[k]=Math.max(0,Math.min(12,m.fl[k]+ +dir))}else m[key]=Math.max(0,Math.min(key==='shots'?6:24,m[key]+ +dir))}
  if(a.batch){let k=a.batch,n=Number(document.getElementById('batch-'+k).value);if(n>0)Object.assign(stock[k],{have:true,q:n,b:n,expiry:I[k].days?day(I[k].days):''})}
  if(a.made!==undefined){let r=needs(cart[+a.made]);if(!lack(r).length){for(const [k,n] of Object.entries(r)){let s=stock[k];if(s.q!==null){s.q=Math.max(0,fmt(s.q-n));if(!s.q)s.have=false}}cart.splice(+a.made,1);open.clear();note('Enjoy! Tracked amounts were updated.')}}
